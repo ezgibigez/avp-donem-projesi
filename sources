@@ -1,0 +1,205 @@
+#include <stdio.h>
+#include <math.h>
+
+#define GEZEGEN_SAYISI 8
+#define PI 3.14159265359
+/* Gezegen isimleri */
+const char *gezegenIsimleri[GEZEGEN_SAYISI] = {
+    "Merkur", "Venus", "Dunya", "Mars",
+    "Jupiter", "Saturn", "Uranus", "Neptun"
+};
+
+/* Yer�ekimi ivmeleri (m/s^2) */
+double yercekimiIvmeleri[GEZEGEN_SAYISI] = {
+    3.7, 8.87, 9.81, 3.71,
+    24.79, 10.44, 8.69, 11.15
+};
+
+/* ---------- DENEY FONKSIYONLARI ---------- */
+
+void serbestDusmeDeneyi(double *yercekimi, double sure) {
+    sure = (sure < 0) ? -sure : sure;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double yol = 0.5 * (*(yercekimi + i)) * sure * sure;
+        printf("%s: %.2f metre\n", gezegenIsimleri[i], yol);
+    }
+}
+
+void yukariAtisDeneyi(double *yercekimi, double ilkHiz) {
+    ilkHiz = (ilkHiz < 0) ? -ilkHiz : ilkHiz;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double maksimumYukseklik = (ilkHiz * ilkHiz) / (2 * (*(yercekimi + i)));
+        printf("%s: %.2f metre\n", gezegenIsimleri[i], maksimumYukseklik);
+    }
+}
+
+void agirlikDeneyi(double *yercekimi, double kutle) {
+    kutle = (kutle < 0) ? -kutle : kutle;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double agirlik = kutle * (*(yercekimi + i));
+        printf("%s: %.2f Newton\n", gezegenIsimleri[i], agirlik);
+    }
+}
+
+void potansiyelEnerjiDeneyi(double *yercekimi, double kutle, double yukseklik) {
+    kutle = (kutle < 0) ? -kutle : kutle;
+    yukseklik = (yukseklik < 0) ? -yukseklik : yukseklik;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double enerji = kutle * (*(yercekimi + i)) * yukseklik;
+        printf("%s: %.2f Joule\n", gezegenIsimleri[i], enerji);
+    }
+}
+
+void hidrostatikBasincDeneyi(double *yercekimi, double yogunluk, double derinlik) {
+    yogunluk = (yogunluk < 0) ? -yogunluk : yogunluk;
+    derinlik = (derinlik < 0) ? -derinlik : derinlik;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double basinc = yogunluk * (*(yercekimi + i)) * derinlik;
+        printf("%s: %.2f Pascal\n", gezegenIsimleri[i], basinc);
+    }
+}
+
+void arsimetKaldirmaDeneyi(double *yercekimi, double yogunluk, double hacim) {
+    yogunluk = (yogunluk < 0) ? -yogunluk : yogunluk;
+    hacim = (hacim < 0) ? -hacim : hacim;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double kaldirmaKuvveti = yogunluk * (*(yercekimi + i)) * hacim;
+        printf("%s: %.2f Newton\n", gezegenIsimleri[i], kaldirmaKuvveti);
+    }
+}
+
+void basitSarkacDeneyi(double *yercekimi, double ipUzunlugu) {
+    ipUzunlugu = (ipUzunlugu < 0) ? -ipUzunlugu : ipUzunlugu;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double periyot = 2 * PI * sqrt(ipUzunlugu / (*(yercekimi + i)));
+        printf("%s: %.2f saniye\n", gezegenIsimleri[i], periyot);
+    }
+}
+
+void ipGerilmeDeneyi(double *yercekimi, double kutle) {
+    kutle = (kutle < 0) ? -kutle : kutle;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double gerilme = kutle * (*(yercekimi + i));
+        printf("%s: %.2f Newton\n", gezegenIsimleri[i], gerilme);
+    }
+}
+
+void asansorDeneyi(double *yercekimi, double kutle, double ivme, int yon) {
+    kutle = (kutle < 0) ? -kutle : kutle;
+    ivme = (ivme < 0) ? -ivme : ivme;
+
+    for (int i = 0; i < GEZEGEN_SAYISI; i++) {
+        double etkinAgirlik = yon
+            ? kutle * ((*(yercekimi + i)) + ivme)
+            : kutle * ((*(yercekimi + i)) - ivme);
+
+        printf("%s: %.2f Newton\n", gezegenIsimleri[i], etkinAgirlik);
+    }
+}
+
+/* ---------- ANA PROGRAM ---------- */
+
+int main() {
+    char bilimInsaniAdi[50];
+    int secim;
+
+    printf("UZAY SIMULASYONUNA HOSGELDINIZ!!!\n");
+    printf("Bilim insaninin adini giriniz: ");
+    scanf("%s", bilimInsaniAdi);
+
+    do {
+        printf("\n--- %s'in Uzay Fizik Simulasyonu ---\n", bilimInsaniAdi);
+        printf("1- Serbest Dusme\n2- Yukari Atis\n3- Agirlik\n");
+        printf("4- Potansiyel Enerji\n5- Hidrostatik Basinc\n");
+        printf("6- Arsimet Kaldirma Kuvveti\n7- Basit Sarkac\n");
+        printf("8- Ip Gerilmesi\n9- Asansor\n");
+        printf("Cikis icin -1 giriniz\nSeciminiz: ");
+        scanf("%d", &secim);
+
+        if (secim == -1) break;
+
+        double kutle, yukseklik, sure, ilkHiz, yogunluk, hacim, ivme;
+        int yon;
+
+        switch (secim) {
+            case 1:
+                printf("Sure (s): ");
+                scanf("%lf", &sure);
+                serbestDusmeDeneyi(yercekimiIvmeleri, sure);
+                break;
+
+            case 2:
+                printf("Ilk hiz (m/s): ");
+                scanf("%lf", &ilkHiz);
+                yukariAtisDeneyi(yercekimiIvmeleri, ilkHiz);
+                break;
+
+            case 3:
+                printf("Kutle (kg): ");
+                scanf("%lf", &kutle);
+                agirlikDeneyi(yercekimiIvmeleri, kutle);
+                break;
+
+            case 4:
+                printf("Kutle (kg): ");
+                scanf("%lf", &kutle);
+                printf("Yukseklik (m): ");
+                scanf("%lf", &yukseklik);
+                potansiyelEnerjiDeneyi(yercekimiIvmeleri, kutle, yukseklik);
+                break;
+
+            case 5:
+                printf("Yogunluk (kg/m^3): ");
+                scanf("%lf", &yogunluk);
+                printf("Derinlik (m): ");
+                scanf("%lf", &yukseklik);
+                hidrostatikBasincDeneyi(yercekimiIvmeleri, yogunluk, yukseklik);
+                break;
+
+            case 6:
+                printf("Yogunluk (kg/m^3): ");
+                scanf("%lf", &yogunluk);
+                printf("Hacim (m^3): ");
+                scanf("%lf", &hacim);
+                arsimetKaldirmaDeneyi(yercekimiIvmeleri, yogunluk, hacim);
+                break;
+
+            case 7:
+                printf("Ip uzunlugu (m): ");
+                scanf("%lf", &yukseklik);
+                basitSarkacDeneyi(yercekimiIvmeleri, yukseklik);
+                break;
+
+            case 8:
+                printf("Kutle (kg): ");
+                scanf("%lf", &kutle);
+                ipGerilmeDeneyi(yercekimiIvmeleri, kutle);
+                break;
+
+            case 9:
+                printf("Kutle (kg): ");
+                scanf("%lf", &kutle);
+                printf("Ivme (m/s^2): ");
+                scanf("%lf", &ivme);
+                printf("1: Yukari ivme  0: Asagi ivme: ");
+                scanf("%d", &yon);
+                asansorDeneyi(yercekimiIvmeleri, kutle, ivme, yon);
+                break;
+
+            default:
+                printf("Gecersiz secim!\n");
+        }
+
+    } while (1);
+
+    printf("\nSimulasyon sonlandirildi. Iyi calismalar!\n");
+    return 0;
+}
