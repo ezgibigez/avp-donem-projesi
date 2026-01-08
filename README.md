@@ -3,7 +3,7 @@ Program yalnızca metin tabanlı çıktı üretmekte olup herhangi bir grafiksel
 
 Proje, bir bilim insanının Güneş Sistemi’nde yer alan gezegenlerin yüzey koşullarını dikkate alarak çeşitli fizik deneylerini simüle etmesini amaçlamaktadır.
 
-Bu proje bireysel olarak geliştirilmiştir.
+
 Programın Genel Çalışma Mantığı:
 
 Program başlatıldığında kullanıcıdan bilim insanının adı alınır.
